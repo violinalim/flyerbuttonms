@@ -1,0 +1,261 @@
+<style>
+#ceriabutton-banner {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  #ceriabutton-banner {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 59px;
+    justify-content: center;
+    z-index: 99999;
+    transform: translateY(0px);
+  }
+
+  #ceriabutton-container {
+    position: relative;
+    width: 94%;
+    max-width: 430px;
+    display: flex;
+    justify-content: center;
+  }
+
+  #close-ceria-btn {
+    position: absolute;
+    top: -18px;
+    right: 4px;
+    background: #ff2b2b;
+    color: white;
+    font-size: 12px;
+    padding: 3px 7px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 999999;
+    box-shadow: 0 0 4px rgba(0,0,0,0.4);
+  }
+}
+</style>
+
+<div id="ceriabutton-banner">
+  <div id="ceriabutton-container">
+
+    <div id="close-ceria-btn">✕</div>
+
+    <button class="snow-btn group">
+      <span class="glow-moving">
+        <span class="glow-bar"></span>
+      </span>
+
+      <span class="btn-content">
+        <span class="bg-purple"></span>
+
+        <span class="icon-wrap">
+          <img src="https://plcl.me/images/vhT3c.png" class="icon-star" />
+        </span>
+
+        <span class="text-marquee">
+          <span class="running-text">
+            Deposit sekarang di CERIABET &amp; langsung klaim bonusnya!
+          </span>
+        </span>
+
+        <a href="https://access.vpnceria.life/telenewgroup" class="claim-btn">CLAIM</a>
+
+        <span class="snow-overlay">
+          <canvas id="snowCanvas"></canvas>
+        </span>
+
+      </span>
+    </button>
+
+  </div>
+</div>
+
+<style>
+.snow-btn {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  border-radius: 9999px;
+  padding: 2px;
+  background: transparent;
+  border: none;
+  overflow: visible;
+}
+
+.glow-moving {
+  position: absolute;
+  inset: 0;
+  animation: glowMove 10s ease-in-out infinite alternate;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.glow-bar {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 3px;
+  height: 100%;
+  transform: translateX(-50%);
+  filter: blur(4px);
+  background: linear-gradient(135deg, #7a69f9, #f26378, #f5833f);
+  animation: glowScale 10s ease-in-out infinite alternate;
+}
+
+/* 🔥 BAGIAN DIPERKECIL */
+.btn-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;     /* padding diperkecil */
+  height: 36px;          /* 🔥 ukuran final lebih kecil */
+  width: 100%;
+  border-radius: 9999px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px white;
+}
+
+.bg-purple {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #250036, #1a0232, #35004f);
+  border-radius: inherit;
+}
+
+.icon-wrap {
+  position: relative;
+  z-index: 5;
+}
+.icon-star {
+  width: 22px;
+  height: 22px;
+}
+
+.text-marquee {
+  position: relative;
+  flex: 1;
+  height: 20px;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.running-text {
+  position: absolute;
+  left: 0;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  animation: marqueeText 10s linear infinite;
+}
+
+.claim-btn {
+  position: relative;
+  z-index: 6;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: black;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.snow-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+#snowCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes marqueeText {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(-100%); }
+}
+@keyframes glowMove {
+  from { transform: translateX(0); }
+  to   { transform: translateX(20px); }
+}
+@keyframes glowScale {
+  from { width: 3px; }
+  to   { width: 12px; }
+}
+</style>
+
+<script>
+const closeBtn = document.getElementById("close-ceria-btn");
+const banner = document.getElementById("ceriabutton-banner");
+closeBtn.addEventListener("click", () => banner.style.display = "none");
+
+const canvas = document.getElementById("snowCanvas");
+if (canvas) {
+  const ctx = canvas.getContext("2d");
+
+  function resizeCanvas() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    createSnow();
+  }
+
+  let snowflakes = [];
+  const FLAKE_COUNT = 14;
+
+  function createSnow() {
+    snowflakes = [];
+    for (let i = 0; i < FLAKE_COUNT; i++) {
+      snowflakes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.4 + 0.5,
+        s: Math.random() * 0.22 + 0.05
+      });
+    }
+  }
+
+  function drawSnow() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "rgba(255,255,255,0.9)";
+    ctx.beginPath();
+
+    snowflakes.forEach(flake => {
+      ctx.moveTo(flake.x, flake.y);
+      ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+    });
+
+    ctx.fill();
+    moveSnow();
+  }
+
+  function moveSnow() {
+    snowflakes.forEach(flake => {
+      flake.y += flake.s;
+      if (flake.y > canvas.height) {
+        flake.y = -flake.r;
+        flake.x = Math.random() * canvas.width;
+      }
+    });
+  }
+
+  function loop() {
+    drawSnow();
+    requestAnimationFrame(loop);
+  }
+
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+  loop();
+}
+</script>
